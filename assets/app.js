@@ -51,9 +51,11 @@
       alur_desc2: "Geser tirai pembanding untuk melihat perbedaan antara keputusan berbasis responden semata dan aturan identifikasi parsial Horowitz-Manski.",
       curtain_left_tag: "Pembacaan Naif (Hanya 32 Responden)",
       curtain_left_h: "Klaim Kenaikan +12,5 Poin",
+      curtain_left_num: "62,5% → 75,0%",
       curtain_left_p: "Mengabaikan 8 nonresponden per angkatan dan langsung menyetujui perluasan Rp32 juta tanpa memeriksa beban ongkos keluarga.",
       curtain_right_tag: "TITIAN KERJA (Seluruh 40 Lulusan)",
       curtain_right_h: "Rentang Jujur −10 s.d. +30 Poin",
+      curtain_right_num: "Δmin = −10,0 pp",
       curtain_right_p: "Menunda perluasan hingga minimal 6 verifikasi searah melampaui uji 1 salah catat (−2,5 poin) dan memastikan ongkos siswa aman.",
       flow_side_kicker: "ALUR KEPUTUSAN HITAM-PUTIH",
       flow_rule_lbl: "Aturan Tegas:",
@@ -100,6 +102,7 @@
       btn_breakeven: "Titik Impas (Rp9.000/kg)",
       btn_high: "Olahan Lokal (Rp15.000/kg)",
       tr_a: "Penerimaan Bersih Pembeli A",
+      tr_a_val: "Rp1.650.000",
       tr_b: "Penerimaan Bersih Pembeli B (termasuk sisa)",
       tr_win: "Keputusan Pemasok",
       ev_kicker: "Sintesis Empiris & Grafik Naskah",
@@ -123,6 +126,7 @@
       sl_visit: "Biaya pemantauan PKL per kunjungan guru (8 kunjungan)",
       cost_card_h: "Neraca Sekolah & Rumah Tangga",
       c_fixed: "Biaya tetap (magang guru, bahan, pelacakan)",
+      c_fixed_val: "Rp14.000.000",
       c_school: "Total Belanja Sekolah (Pagu Rp28.000.000)",
       c_family: "Tambahan Beban Perjalanan Keluarga",
       c_maxfee: "Batas Maksimum Tarif Uji agar Cukup Pagu",
@@ -174,9 +178,11 @@
       alur_desc2: "Slide the comparison curtain to contrast respondent-only budgeting against Horowitz-Manski partial identification.",
       curtain_left_tag: "Naive Reading (32 Respondents Only)",
       curtain_left_h: "Apparent +12.5 pp Gain",
+      curtain_left_num: "62.5% → 75.0%",
       curtain_left_p: "Ignores 8 missing graduates per cohort and approves a Rp32 million expansion without auditing household travel costs.",
       curtain_right_tag: "TITIAN KERJA (All 40 Graduates)",
       curtain_right_h: "Honest −10 to +30 pp Bounds",
+      curtain_right_num: "Δmin = −10.0 pp",
       curtain_right_p: "Defers expansion until at least 6 directional verifications survive a 1-error test (−2.5 pp) and student travel remains protected.",
       flow_side_kicker: "MONOCHROME DECISION WORKFLOW",
       flow_rule_lbl: "Hard Gate Rule:",
@@ -223,6 +229,7 @@
       btn_breakeven: "Break-Even (Rp9,000/kg)",
       btn_high: "Local Processing (Rp15,000/kg)",
       tr_a: "Buyer A Net Receipts",
+      tr_a_val: "Rp1,650,000",
       tr_b: "Buyer B Net Receipts (with resale)",
       tr_win: "Supplier Optimal Choice",
       ev_kicker: "Empirical Synthesis & Manuscript Figures",
@@ -246,6 +253,7 @@
       sl_visit: "Teacher internship supervision per visit (8 visits)",
       cost_card_h: "School & Household Balance Sheet",
       c_fixed: "Fixed items (teacher placement, supplies, survey)",
+      c_fixed_val: "Rp14,000,000",
       c_school: "Total School Spend (Rp28,000,000 Ceiling)",
       c_family: "Extra Household Travel Burden",
       c_maxfee: "Max Feasible Test Fee Within Ceiling",
@@ -907,10 +915,10 @@
     slNewNo.value = state.newNo;
     $("#slHurdle").value = state.hurdle;
 
-    $("#outOldNo").textContent = state.oldNo;
-    $("#outNewYes").textContent = state.newYes;
-    $("#outOldYes").textContent = state.oldYes;
-    $("#outNewNo").textContent = state.newNo;
+    $("#outOldNo").textContent = fmtNum(state.oldNo, Number.isInteger(state.oldNo) ? 0 : 1);
+    $("#outNewYes").textContent = fmtNum(state.newYes, Number.isInteger(state.newYes) ? 0 : 1);
+    $("#outOldYes").textContent = fmtNum(state.oldYes, Number.isInteger(state.oldYes) ? 0 : 1);
+    $("#outNewNo").textContent = fmtNum(state.newNo, Number.isInteger(state.newNo) ? 0 : 1);
     $("#outHurdle").textContent = fmtNum(state.hurdle, Number.isInteger(state.hurdle) ? 0 : 1);
 
     const L0 = 50 + 2.5 * state.oldYes;
@@ -920,12 +928,12 @@
     const dMin = L1 - H0;
     const dMax = H1 - L0;
     const dErr = dMin - 2.5;
-    const rem0 = 8 - state.oldNo - state.oldYes;
-    const rem1 = 8 - state.newYes - state.newNo;
+    const rem0 = Math.round((8 - state.oldNo - state.oldYes) * 10) / 10;
+    const rem1 = Math.round((8 - state.newYes - state.newNo) * 10) / 10;
 
     $("#valRange0").textContent = `${fmtNum(L0, L0 % 1 ? 1 : 0)}% – ${fmtNum(H0, H0 % 1 ? 1 : 0)}%`;
     $("#valRange1").textContent = `${fmtNum(L1, L1 % 1 ? 1 : 0)}% – ${fmtNum(H1, H1 % 1 ? 1 : 0)}%`;
-    $("#valMissing").textContent = `${rem0} / ${rem1}`;
+    $("#valMissing").textContent = `${fmtNum(rem0, rem0 % 1 ? 1 : 0)} / ${fmtNum(rem1, rem1 % 1 ? 1 : 0)}`;
 
     // Verdict classification
     const card = $("#verdictCard");
