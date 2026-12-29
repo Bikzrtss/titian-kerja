@@ -62,9 +62,15 @@
       demo_kicker: "03 — Meja Uji Sensitivitas & Nonrespons",
       demo_title: "Uji apakah kesimpulan bertahan terhadap nonrespons dan salah catat",
       demo_desc: "Setiap angkatan memiliki 40 lulusan: angkatan awal mencatat 20 bekerja dan 8 belum terdata; angkatan uji coba mencatat 24 bekerja dan 8 belum terdata. Geser hasil verifikasi lanjutan atau buka matriks 81 kombinasi penuh.",
+      same: "6 jawaban lain",
+      who: "Siswa yang membayar dari 40 siswa",
+      remote: "8 keluarga",
+      long: "8 hari sewa",
+      extraSale: "Tambahan ongkos penjualan Rp15.000",
+      basis: "Rp350.000 adalah subsidi sertifikasi 2023, bukan tarif lokal. Sewa mobil di Rote Ndao memakai pembanding Rp1 juta per hari. Uji 4, 6, atau 8 hari untuk 8 kunjungan. Periksa rute, BBM, pengemudi, dan aturan dana sebelum menyusun anggaran.",
       pre_base: "Data Awal (80%)",
       pre_v5: "5 Verifikasi",
-      pre_v6: "6 Verifikasi (Tahan Galat)",
+      pre_v6: "6 penguat (3 + 3)",
       pre_v8: "8 Verifikasi (>5 pp)",
       pre_rev: "Kasus Berbalik (−10 pp)",
       tab_curve: "Kurva Respons",
@@ -97,7 +103,7 @@
       trade_kicker: "Latihan Kurikulum Lintas Komoditas",
       trade_title: "Harga per kilo lebih tinggi, mengapa penerimaan bersih lebih kecil?",
       trade_desc: "Pembeli A membeli seluruh 100 kg rumput laut kering seharga Rp18.000/kg (ongkos kirim Rp150.000). Pembeli B menawar Rp19.000/kg tetapi menyortir hanya 95 kg (ongkos Rp200.000). Uji nilai jual bersih 5 kg sisa sortiran.",
-      sl_resale: "Harga jual bersih sisa 5 kg per kg",
+      sl_resale: "Harga jual sisa per kg sebelum ongkos tambahan",
       btn_unsold: "Sisa Belum Terjual (Rp0)",
       btn_breakeven: "Titik Impas (Rp9.000/kg)",
       btn_high: "Olahan Lokal (Rp15.000/kg)",
@@ -110,7 +116,7 @@
       fig_tab1: "Respons & Biaya",
       fig_tab2: "TPT SMK vs SMA",
       fig_tab3: "Nasional vs NTT",
-      fig_cap1: "Selubung identifikasi parsial menurut tingkat respons dan kurva perpindahan beban biaya keluarga.",
+      fig_cap1: "Konfirmasi penguat dan ongkos rata-rata untuk 40 siswa pada skenario ujian bersama.",
       fig_cap2: "Perbandingan TPT lulusan SMK dan SMA Februari 2023–2026 berdasarkan Berita Resmi Statistik BPS.",
       fig_cap3: "Perbedaan arah perubahan TPT Nasional dan Provinsi NTT Februari 2023–2026 dengan skala titik nol.",
       biaya_kicker: "05 — Kalkulator Impas RKAS & Beban Keluarga",
@@ -122,7 +128,7 @@
       cs_3: "Kunjungan Naik",
       cs_4: "Tekanan Gabungan",
       sl_fee: "Tarif uji kompetensi per siswa (40 siswa)",
-      sl_fare: "Tambahan ongkos perjalanan keluarga per siswa",
+      sl_fare: "Tambahan ongkos per siswa terdampak",
       sl_visit: "Biaya pemantauan PKL per kunjungan guru (8 kunjungan)",
       cost_card_h: "Neraca Sekolah & Rumah Tangga",
       c_fixed: "Biaya tetap (magang guru, bahan, pelacakan)",
@@ -189,9 +195,15 @@
       demo_kicker: "03 — Nonresponse & Sensitivity Workbench",
       demo_title: "Test whether budget conclusions survive missing data and recording errors",
       demo_desc: "Each cohort has 40 graduates: earlier cohort has 20 working and 8 unknown; pilot cohort has 24 working and 8 unknown. Sweep verified follow-ups or inspect the complete 81-case enumeration matrix.",
+      same: "6 other replies",
+      who: "Students paying out of 40",
+      remote: "8 households",
+      long: "8 rental days",
+      extraSale: "Extra resale cost Rp15,000",
+      basis: "Rp350,000 was a 2023 certification subsidy, not a local fee. The Rote Ndao rental benchmark is Rp1M per day. Test 4, 6 or 8 days for 8 visits. Check routes, fuel, drivers and funding rules.",
       pre_base: "Baseline (80%)",
       pre_v5: "5 Checks",
-      pre_v6: "6 Checks (1-Error Safe)",
+      pre_v6: "6 supporting (3 + 3)",
       pre_v8: "8 Checks (>5 pp)",
       pre_rev: "Adverse Reversal (−10 pp)",
       tab_curve: "Response Curve",
@@ -224,7 +236,7 @@
       trade_kicker: "Cross-Commodity Curriculum Exercise",
       trade_title: "Higher price per kilogram, why lower net receipts?",
       trade_desc: "Buyer A takes all 100 kg of dried seaweed at Rp18,000/kg (Rp150,000 freight). Buyer B offers Rp19,000/kg for 95 sorted kg (Rp200,000 freight). Test net resale value for the remaining 5 kg.",
-      sl_resale: "Net resale value of remaining 5 kg per kg",
+      sl_resale: "Resale price per kg before extra freight",
       btn_unsold: "Unsold Remainder (Rp0)",
       btn_breakeven: "Break-Even (Rp9,000/kg)",
       btn_high: "Local Processing (Rp15,000/kg)",
@@ -237,7 +249,7 @@
       fig_tab1: "Bounds & Costs",
       fig_tab2: "Vocational Unemployment",
       fig_tab3: "National vs NTT",
-      fig_cap1: "Partial-identification envelope across response rates and family cost-transfer break-even curve.",
+      fig_cap1: "Supporting replies and average travel costs for 40 students in the joint assessment scenario.",
       fig_cap2: "Indonesian vocational vs general upper-secondary unemployment rates, February 2023–2026 (BPS).",
       fig_cap3: "Diverging national vs East Nusa Tenggara unemployment trends with zero-baseline scaling.",
       biaya_kicker: "05 — RKAS & Household Cost-Transfer Calculator",
@@ -249,7 +261,7 @@
       cs_3: "Higher Visit Cost",
       cs_4: "Combined Pressure",
       sl_fee: "Competency test fee per student (40 students)",
-      sl_fare: "Extra family travel fare per student",
+      sl_fare: "Extra travel cost per affected student",
       sl_visit: "Teacher internship supervision per visit (8 visits)",
       cost_card_h: "School & Household Balance Sheet",
       c_fixed: "Fixed items (teacher placement, supplies, survey)",
@@ -306,7 +318,7 @@
       id_desc: "Jalur transportasi pesisir dengan angkutan siswa bergerak yang menguji apakah penghematan tarif uji Rp4 juta justru memindahkan Rp100.000/siswa ke keluarga.",
       en_desc: "Dual coastal transit corridor with moving student shuttles testing whether Rp4M in school exam savings shifts Rp100,000 per student onto remote households.",
       id_param: "Impas Rp100.000/siswa", en_param: "Rp100k/student Break-Even",
-      id_rev: "Total Gabungan ≥ Rp32 Juta", en_rev: "Combined Cost ≥ Rp32M",
+      id_rev: "Periksa setiap beban tambahan", en_rev: "Check any added cost",
       id_owner: "Komite & Perwakilan Kelas", en_owner: "Committee & Student Reps",
       id_risk: "Putus Akses Siswa Terjauh", en_risk: "Remote Student Exclusion"
     },
@@ -377,7 +389,7 @@
       id_cat: "KESELAMATAN PKL", en_cat: "INTERNSHIP SAFETY",
       id_desc: "Delapan titik pemantauan langsung guru pembimbing (8 × Rp500.000 = Rp4 juta) yang wajib dipertahankan untuk mengaudit keselamatan siswa dan saluran pengaduan di lapangan.",
       en_desc: "Eight on-site teacher supervision checkpoints (8 × Rp500k = Rp4M) protected against budget cuts to audit workplace safety, mentoring quality, and student grievances.",
-      id_param: "8 Kunjungan (Rp4–6 Juta)", en_param: "8 Visits (Rp4M–Rp6M)",
+      id_param: "8 Kunjungan (contoh Rp4–8 juta)", en_param: "8 Visits (example Rp4M–Rp8M)",
       id_rev: "Kunjungan Dihapus Demi Pagu", en_rev: "Supervision Cut for Budget",
       id_owner: "Guru Pembimbing & BK", en_owner: "Supervising Teachers",
       id_risk: " Siswa PKL Tanpa Perlindungan", en_risk: "Unsupervised Student Placement"
@@ -483,9 +495,9 @@
     {
       id_t: "6. Audit Pagu Sekolah & Beban Keluarga",
       en_t: "6. Audit School Ceiling & Family Burden",
-      id_b: "Membandingkan belanja sekolah terhadap pagu Rp28 juta sekaligus menghitung tambahan ongkos perjalanan keluarga (40 × f) agar penghematan sekolah tidak pindah ke rumah tangga.",
-      en_b: "Audits school spend against the Rp28M ceiling while adding household travel fares (40 × f) so paper savings do not silently shift onto remote families.",
-      id_r: "Jika ongkos siswa mencapai Rp100.000, penghematan uji bersama Rp4 juta dinyatakan gugur.",
+      id_b: "Membandingkan belanja sekolah terhadap pagu Rp28 juta sekaligus menghitung tambahan ongkos perjalanan keluarga (jumlah siswa terdampak × ongkos tambahan) agar penghematan sekolah tidak pindah ke rumah tangga.",
+      en_b: "Audits school spend against the Rp28M ceiling while adding household travel fares (affected students × added fare) so paper savings do not silently shift onto remote families.",
+      id_r: "Tinjau setiap ongkos tambahan. Bila 40 siswa membayar Rp100.000, penghematan Rp4 juta habis.",
       en_r: "At Rp100,000 extra fare per student, the Rp4M joint-testing saving is nullified."
     },
     {
@@ -508,14 +520,14 @@
     {
       kami: false, pct: 52,
       id_name: "Tracer Vokasi Standar", en_name: "Standard Vocational Tracer",
-      id_note: "Menghimpun status lulusan tetapi belum mengunci ambang pembalik RKAS",
-      en_note: "Collects graduate outcomes without pre-committed RKAS reversal bounds"
+      id_note: "Menghimpun informasi kegiatan lulusan.",
+      en_note: "Records graduate activities."
     },
     {
       kami: false, pct: 64,
       id_name: "ARKAS & Perencanaan Berbasis Data", en_name: "ARKAS & Data-Informed Planning",
-      id_note: "Mengatur kepatuhan komponen BOSP tetapi belum menghitung ongkos pindah ke keluarga",
-      en_note: "Audits BOSP compliance without modelling household travel cost-shifting"
+      id_note: "Menentukan prioritas dan merencanakan anggaran sekolah.",
+      en_note: "Supports school planning and budgeting."
     },
     {
       kami: true, pct: 96,
@@ -649,6 +661,7 @@
     hurdle: 0,
     resale: 0,
     fee: 350000,
+    payers: 40,
     fare: 0,
     visit: 500000,
     tourIdx: -1
@@ -840,9 +853,9 @@
 
   function renderBenchmarks() {
     $("#benchmarkMount").innerHTML = BENCHMARKS.map((b) => `
-      <div class="baris-adu ${b.kami ? "kami" : ""}">
+      <div style="grid-template-columns:1fr" class="baris-adu ${b.kami ? "kami" : ""}">
         <div><strong>${lang === "en" ? b.en_name : b.id_name}</strong></div>
-        <div class="rel-batang"><div class="isi-batang" style="--lebar-b:${b.pct}%"></div></div>
+
         <div style="font-size:0.86rem;opacity:0.92;">${lang === "en" ? b.en_note : b.id_note}</div>
       </div>
     `).join("");
@@ -921,13 +934,8 @@
     $("#outNewNo").textContent = fmtNum(state.newNo, Number.isInteger(state.newNo) ? 0 : 1);
     $("#outHurdle").textContent = fmtNum(state.hurdle, Number.isInteger(state.hurdle) ? 0 : 1);
 
-    const L0 = 50 + 2.5 * state.oldYes;
-    const H0 = 70 - 2.5 * state.oldNo;
-    const L1 = 60 + 2.5 * state.newYes;
-    const H1 = 80 - 2.5 * state.newNo;
-    const dMin = L1 - H0;
-    const dMax = H1 - L0;
-    const dErr = dMin - 2.5;
+    const {L0,H0,L1,H1,dMin,dMax,dErr} = bounds(state);
+    
     const rem0 = Math.round((8 - state.oldNo - state.oldYes) * 10) / 10;
     const rem1 = Math.round((8 - state.newYes - state.newNo) * 10) / 10;
 
@@ -964,112 +972,58 @@
         ? `Passes nominal threshold (${fmtPp(dMin)} pp), but one adverse recording error drops it to ${fmtPp(dErr)} pp. Verify remaining alumni.`
         : `Melampaui ambang nominal (${fmtPp(dMin)} pp), tetapi satu salah catat menurunkannya ke ${fmtPp(dErr)} pp. Lanjutkan verifikasi.`;
     } else {
-      $("#verdictHeadline").textContent = isEn ? "Defer Expansion — Reversal Possible" : "Tunda Perluasan — Bisa Berbalik";
+      $("#verdictHeadline").textContent = isEn ? "Defer — Threshold Not Cleared" : "Tunda — Ambang Belum Terlampaui";
       $("#verdictDetail").textContent = isEn
-        ? `True cohort difference still spans below threshold. Under one adverse error, lower bound sits at ${fmtPp(dErr)} pp.`
-        : `Selisih angkatan masih bisa berbalik di bawah ambang. Pada uji satu salah catat, batas bawah ${fmtPp(dErr)} pp.`;
+        ? `The lower bound does not clear the threshold. Under one adverse error, lower bound sits at ${fmtPp(dErr)} pp.`
+        : `Batas bawah belum melampaui ambang. Pada uji satu salah catat, batas bawah ${fmtPp(dErr)} pp.`;
     }
 
-    const needlePct = Math.max(3, Math.min(97, ((dErr + 20) / 45) * 100));
+    const needlePct = Math.max(3, Math.min(97, ((dErr + 12.5) / 40) * 100));
     $("#verdictNeedle").style.setProperty("--pos-jarum", needlePct.toFixed(1) + "%");
-    $("#needleLabel").textContent = `Δmin−2.5 = ${fmtPp(dErr)} pp`;
+    $("#needleLabel").textContent = `Δmin − 2½ = ${fmtPp(dErr)} pp`;
 
     renderBodeBoundsSvg(dMin, dMax, dErr, rem0, rem1);
     updateJointBanner(dErr);
   }
 
-  function renderBodeBoundsSvg(dMin, dMax, dErr, rem0, rem1) {
-    const svg = $("#svgBode");
-    const isEn = lang === "en";
-    const W = 820, H = 390;
-    const padL = 62, padR = 26, padT = 34, padB = 52;
-    const pw = W - padL - padR, ph = H - padT - padB;
-    const xOf = (rPct) => padL + ((rPct - 60) / 40) * pw;
-    const yOf = (pp) => padT + ((42 - pp) / 84) * ph;
-
-    // Reference theoretical envelope from r=60%..100%
-    const x60 = xOf(60), x100 = xOf(100);
-    const yMin60 = yOf(-32.5), yMin100 = yOf(12.5);
-    const yMax60 = yOf(47.5), yMax100 = yOf(12.5);
-    const yErr60 = yOf(-35.0), yErr100 = yOf(10.0);
-    const yZero = yOf(0);
-    const yHurdle = yOf(state.hurdle);
-
-    // Effective completeness rate across 80 total graduates
-    const rEff = 100 * (80 - (rem0 + rem1)) / 80;
-    const cx = xOf(Math.max(60, Math.min(100, rEff)));
-    const cyMin = yOf(Math.max(-42, Math.min(42, dMin)));
-    const cyMax = yOf(Math.max(-42, Math.min(42, dMax)));
-    const cyErr = yOf(Math.max(-42, Math.min(42, dErr)));
-
-    const rCrossErr = Math.min(100, (102.5 + state.hurdle) / 1.125);
-    const xCross = xOf(Math.max(60, rCrossErr));
-
-    const gridColor = isLight ? "#d4e0f7" : "#22325c";
-    const txtColor = isLight ? "#324164" : "#b3c4ea";
-    const strongTxt = isLight ? "#18223c" : "#f2f6ff";
-
-    let grids = "";
-    for (let r = 60; r <= 100; r += 5) {
-      const gx = xOf(r).toFixed(1);
-      grids += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT + ph}" stroke="${gridColor}" stroke-width="1"/>`;
-      grids += `<text x="${gx}" y="${padT + ph + 20}" text-anchor="middle" font-size="12" fill="${txtColor}">${r}%</text>`;
+  // Pure calculations shared by the interface and the regression tests.
+  function bounds({oldNo,newYes,oldYes,newNo}) {
+    const L0=50+2.5*oldYes, H0=70-2.5*oldNo, L1=60+2.5*newYes,H1=80-2.5*newNo;
+    return {L0,H0,L1,H1,dMin:L1-H0,dMax:H1-L0,dErr:L1-H0-2.5};
+  }
+  function budget({fee,visit,payers,fare}) {
+    const schoolSpend=14000000+40*fee+8*visit, familySpend=payers*fare;
+    return {schoolSpend,familySpend,combined:schoolSpend+familySpend,maxFee:(14000000-8*visit)/40};
+  }
+  function decide(dErr,hurdle,schoolSpend,familySpend){
+    if(dErr<=hurdle) return "trace";
+    if(schoolSpend>28000000) return "funds";
+    if(familySpend>0) return "access";
+    return "review";
+  }
+  function renderBodeBoundsSvg(dMin,dMax,dErr,rem0,rem1){
+    const en=lang==="en", svg=$("#svgBode"), k=state.oldNo+state.newYes;
+    const need=Math.floor((state.hurdle+12.5)/2.5)+1, possible=k+rem0+rem1>=need;
+    const pct=n=>fmtNum((40-n)*2.5,1)+"%";
+    $("#kStatus").textContent=(en?"Tracked":"Terlacak")+" "+pct(rem0)+" / "+pct(rem1)+"   ·   k = "+k+"   ·   "+(en?"Required":"Perlu")+" k ≥ "+need+(possible?"":en?" — Unreachable with remaining replies":" — Tidak terjangkau dengan sisa jawaban");
+    const x=i=>82+43*i,y=v=>256-v*7,ink=isLight?"#223151":"#e1ebff",green=isLight?"#006b55":"#53e2b8",gold=isLight?"#995000":"#ffd166";
+    let g="";
+    for(let v=-10;v<=30;v+=10)g+='<path d="M82 '+y(v)+'H770" stroke="'+ink+'" opacity=".19"/><text x="68" y="'+(y(v)+6)+'" text-anchor="end">'+v+'</text>';
+    for(let i=0;i<=16;i++){
+      if(i%2===0)g+='<text x="'+x(i)+'" y="365" text-anchor="middle">'+i+'</text>';
+      g+='<circle cx="'+x(i)+'" cy="'+y(-12.5+2.5*i)+'" r="'+(i===k?10:5)+'" fill="'+(i===k?gold:green)+'" opacity="'+(i>k+rem0+rem1||i<k?.23:1)+'"/>';
     }
-    for (const pp of [-40, -20, 0, 20, 40]) {
-      const gy = yOf(pp).toFixed(1);
-      grids += `<line x1="${padL}" y1="${gy}" x2="${padL + pw}" y2="${gy}" stroke="${gridColor}" stroke-width="${pp === 0 ? 1.8 : 1}"/>`;
-      grids += `<text x="${padL - 10}" y="${Number(gy) + 4}" text-anchor="end" font-size="12" fill="${txtColor}">${fmtPp(pp)}</text>`;
-    }
-
-    svg.innerHTML = `
-      <!-- Pass / Hold Shaded Regions -->
-      <rect x="${padL}" y="${padT}" width="${pw}" height="${Math.max(0, yHurdle - padT)}" fill="#12b89a" fill-opacity="0.08"/>
-      <rect x="${padL}" y="${yHurdle}" width="${pw}" height="${Math.max(0, padT + ph - yHurdle)}" fill="#e2556b" fill-opacity="0.08"/>
-      ${grids}
-
-      <!-- Envelope Polygon -->
-      <polygon points="${x60},${Math.max(padT, yMax60)} ${x100},${yMax100} ${x100},${yMin100} ${x60},${yMin60}"
-               fill="#5389f5" fill-opacity="0.14"/>
-
-      <!-- Upper Bound, Lower Bound & 1-Error Margin Curves -->
-      <line x1="${x60}" y1="${Math.max(padT, yMax60)}" x2="${x100}" y2="${yMax100}" stroke="#5389f5" stroke-width="2.4"/>
-      <line x1="${x60}" y1="${yMin60}" x2="${x100}" y2="${yMin100}" stroke="#12b89a" stroke-width="3"/>
-      <line x1="${x60}" y1="${yErr60}" x2="${x100}" y2="${yErr100}" stroke="#12b89a" stroke-width="1.8" stroke-dasharray="7 5"/>
-
-      <!-- Pre-Commitment Hurdle Line & Crossover Vertical -->
-      <line x1="${padL}" y1="${yHurdle}" x2="${padL + pw}" y2="${yHurdle}" stroke="#fcc16f" stroke-width="2" stroke-dasharray="5 4"/>
-      <line x1="${xCross}" y1="${padT}" x2="${xCross}" y2="${padT + ph}" stroke="#e2556b" stroke-width="1.5" stroke-dasharray="3 4"/>
-
-      <!-- Live Current State Operating Bar -->
-      <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + ph}" stroke="#fcc16f" stroke-opacity="0.35" stroke-width="1.5"/>
-      <line x1="${cx}" y1="${cyMax}" x2="${cx}" y2="${cyMin}" stroke="#fcc16f" stroke-width="6" stroke-linecap="round"/>
-      <rect x="${cx - 6}" y="${cyMax - 6}" width="12" height="12" rx="3" fill="#5389f5" stroke="#fff" stroke-width="1.8"/>
-      <rect x="${cx - 6}" y="${cyMin - 6}" width="12" height="12" rx="3" fill="#12b89a" stroke="#fff" stroke-width="1.8"/>
-      <rect x="${cx - 5}" y="${cyErr - 5}" width="10" height="10" rx="2" fill="#e2556b" stroke="#fff" stroke-width="1.5"/>
-
-      <!-- Labels -->
-      <text x="${padL + pw - 10}" y="${padT + 18}" text-anchor="end" font-size="12" font-weight="800" fill="#12b89a">${isEn ? "APPROVAL REGION (ABOVE THRESHOLD)" : "ZONA LANJUT (DI ATAS AMBANG)"}</text>
-      <text x="${padL + 10}" y="${padT + ph - 10}" font-size="12" font-weight="800" fill="#e2556b">${isEn ? "DEFERRAL REGION (REVERSAL RISK)" : "ZONA TUNDA (RISIKO BERBALIK)"}</text>
-      <text x="${Math.min(padL + pw - 145, cx + 14)}" y="${Math.max(padT + 34, Math.min(padT + ph - 26, (cyMin + cyMax) / 2))}" font-size="12.5" font-weight="800" fill="${strongTxt}">
-        ${isEn ? `Tracked ${fmtNum(rEff, 1)}%` : `Terlacak ${fmtNum(rEff, 1)}%`} (${fmtPp(dMin)} / ${fmtPp(dMax)} pp)
-      </text>
-      <text x="${padL + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${strongTxt}">
-        ${isEn ? "Combined Alumni Follow-Up Completeness (%)" : "Tingkat Kelengkapan Pelacakan Alumni Gabungan (%)"}
-      </text>
-      <text x="18" y="${padT + ph / 2}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${strongTxt}" transform="rotate(-90 18 ${padT + ph / 2})">
-        ${isEn ? "Employment Gap (pp)" : "Selisih Keterserapan (poin)"}
-      </text>
-    `;
+    svg.innerHTML=`<g fill="${ink}" font-size="20" font-weight="600"><text x="80" y="24">${en?"Adjusted lower bound (pp)":"Batas bawah terkoreksi (poin)"}</text><path stroke="${gold}" stroke-width="2" stroke-dasharray="8 6" d="M82 ${y(state.hurdle)}H770"/><text fill="${gold}" x="90" y="${y(state.hurdle)-12}">${en?"Threshold":"Ambang"} ${fmtNum(state.hurdle,1)}</text><path stroke="${green}" opacity=".4" d="M82 ${y(-12.5)}L770 ${y(27.5)}"/>${g}<text x="420" y="389" text-anchor="middle">${en?"Supporting replies (k)":"Konfirmasi penguat (k)"}</text></g>`;
   }
 
-  /* ==========================================================================
-     5. SEAWEED TRADE SIMULATOR (#pasar) & RKAS COST CALCULATOR (#biaya)
-     ========================================================================== */
   function updateTradeSimulator() {
     $("#slResale").value = state.resale;
     $("#outResale").textContent = fmtRp(state.resale);
     const recA = 1650000;
-    const recB = 1605000 + 5 * state.resale;
+    const extra=$("#extraSale").checked?15000:0;
+    const threshold=9000+extra/5;
+    $("#btnTradeEven").textContent=(lang==="en"?"Break-even ":"Impas ")+fmtRp(threshold)+"/kg";
+    const recB = 1605000 + 5 * state.resale-extra;
     const diff = recB - recA;
     $("#valBuyerB").textContent = fmtRp(recB);
 
@@ -1087,17 +1041,17 @@
     const pw = W - padL - padR, ph = H - padT - padB;
     const xOf = (p) => padL + (p / 18000) * pw;
     const yOf = (r) => padT + ((1710000 - r) / (1710000 - 1590000)) * ph;
-    const gx = xOf(state.resale), gyB = yOf(recB), gyA = yOf(recA), xEven = xOf(9000);
+    const gx = xOf(state.resale), gyB = yOf(recB), gyA = yOf(recA), xEven = xOf(threshold);
     const txtC = isLight ? "#202842" : "#dce6ff";
     const gridC = isLight ? "#d4e0f7" : "#243560";
 
     $("#svgTrade").innerHTML = `
       <line x1="${padL}" y1="${gyA}" x2="${padL + pw}" y2="${gyA}" stroke="#5389f5" stroke-width="2.4" stroke-dasharray="6 4"/>
-      <line x1="${xOf(0)}" y1="${yOf(1605000)}" x2="${xOf(18000)}" y2="${yOf(1695000)}" stroke="#12b89a" stroke-width="2.8"/>
+      <line x1="${xOf(0)}" y1="${yOf(1605000-extra)}" x2="${xOf(18000)}" y2="${yOf(1695000-extra)}" stroke="#12b89a" stroke-width="2.8"/>
       <line x1="${xEven}" y1="${padT}" x2="${xEven}" y2="${padT + ph}" stroke="${gridC}" stroke-width="1.5" stroke-dasharray="3 3"/>
       <rect x="${gx - 6}" y="${gyB - 6}" width="12" height="12" rx="3" fill="#fcc16f" stroke="#11192e" stroke-width="2"/>
       <text x="${padL + 6}" y="${gyA - 7}" font-size="11.5" font-weight="700" fill="#5389f5">${isEn ? "Buyer A Rp1.65M" : "Pembeli A Rp1,65 Juta"}</text>
-      <text x="${xEven + 6}" y="${padT + ph - 8}" font-size="11" fill="${txtC}">${isEn ? "Break-even Rp9k/kg" : "Impas Rp9.000/kg"}</text>
+      <text x="${xEven - 35}" y="${padT + ph - 8}" font-size="11" fill="${txtC}">${(isEn?"Break-even ":"Impas ")+threshold/1000+"k/kg"}</text>
       <text x="${padL}" y="${H - 9}" font-size="11" fill="${txtC}">Rp0</text>
       <text x="${padL + pw}" y="${H - 9}" text-anchor="end" font-size="11" fill="${txtC}">Rp18k/kg</text>
     `;
@@ -1108,7 +1062,9 @@
     [250000, 0, 500000],
     [250000, 100000, 500000],
     [350000, 0, 750000],
-    [250000, 0, 750000]
+    [250000, 0, 750000],
+    [250000,300000,500000,8],
+    [250000,0,1000000]
   ];
 
   function updateCostCalculator() {
@@ -1120,10 +1076,10 @@
     $("#outFare").textContent = fmtRp(state.fare);
     $("#outVisit").textContent = fmtRp(state.visit);
 
-    const schoolSpend = 14000000 + 40 * state.fee + 8 * state.visit;
-    const familySpend = 40 * state.fare;
-    const combined = schoolSpend + familySpend;
-    const maxFee = (28000000 - 14000000 - 8 * state.visit) / 40;
+    $("#slPayers").value=state.payers;
+    $("#outPayers").textContent=state.payers;
+    const {schoolSpend,familySpend,combined,maxFee}=budget(state);
+    $("#costSource").textContent=(lang==="en"?"Travel budget for 8 visits ":"Anggaran perjalanan 8 kunjungan ")+fmtRp(8*state.visit)+" · "+(lang==="en"?"Equivalent rental days ":"Setara hari sewa ")+fmtNum(8*state.visit/1e6,1);
     const netSaving = 32000000 - combined;
 
     $("#bigCombinedCost").textContent = fmtRp(combined);
@@ -1156,30 +1112,30 @@
     }
 
     $$("#costScenarioBtns button").forEach((b, idx) => {
-      const p = COST_PRESETS[idx];
-      b.classList.toggle("aktif", p[0] === state.fee && p[1] === state.fare && p[2] === state.visit);
+      const p = COST_PRESETS[Number(b.dataset.cidx)];
+      b.classList.toggle("aktif", p[0] === state.fee && p[1] === state.fare && p[2] === state.visit && (p[3]||40)===state.payers);
     });
 
     // Render Cost-Transfer SVG Curve
     const W = 460, H = 185, padL = 56, padR = 20, padT = 20, padB = 34;
     const pw = W - padL - padR, ph = H - padT - padB;
-    const xOf = (f) => padL + (f / 250000) * pw;
-    const yOf = (m) => padT + ((40 - m) / (40 - 24)) * ph;
+    const xOf = (f) => padL + (f / 300000) * pw;
+    const yOf = (m) => padT + ((56 - m) / 36) * ph;
     const schM = schoolSpend / 1e6;
-    const combEndM = (schoolSpend + 40 * 250000) / 1e6;
+    const combEndM = (schoolSpend + state.payers * 300000) / 1e6;
     const curX = xOf(state.fare), curY = yOf(combined / 1e6);
     const txtC = isLight ? "#202842" : "#dce6ff";
 
     $("#svgCostCurve").innerHTML = `
       <line x1="${padL}" y1="${yOf(32)}" x2="${padL + pw}" y2="${yOf(32)}" stroke="#fcc16f" stroke-width="1.8" stroke-dasharray="6 4"/>
       <line x1="${padL}" y1="${yOf(28)}" x2="${padL + pw}" y2="${yOf(28)}" stroke="#5389f5" stroke-width="1.8" stroke-dasharray="3 3"/>
-      <line x1="${xOf(0)}" y1="${yOf(schM)}" x2="${xOf(250000)}" y2="${yOf(combEndM)}" stroke="#e2556b" stroke-width="2.8"/>
+      <line x1="${xOf(0)}" y1="${yOf(schM)}" x2="${xOf(300000)}" y2="${yOf(combEndM)}" stroke="#e2556b" stroke-width="2.8"/>
       <rect x="${curX - 6}" y="${curY - 6}" width="12" height="12" rx="3" fill="#fcc16f" stroke="#11192e" stroke-width="2"/>
       <text x="${padL + 6}" y="${yOf(32) - 6}" font-size="11" font-weight="700" fill="#fcc16f">${isEn ? "Original Rp32M" : "Awal Rp32 Juta"}</text>
       <text x="${padL + 6}" y="${yOf(28) + 14}" font-size="11" font-weight="700" fill="#5389f5">${isEn ? "Ceiling Rp28M" : "Pagu Rp28 Juta"}</text>
       <text x="${padL}" y="${H - 8}" font-size="10.8" fill="${txtC}">Rp0</text>
       <text x="${xOf(100000)}" y="${H - 8}" text-anchor="middle" font-size="10.8" fill="${txtC}">Rp100k</text>
-      <text x="${padL + pw}" y="${H - 8}" text-anchor="end" font-size="10.8" fill="${txtC}">Rp250k</text>
+      <text x="${padL + pw}" y="${H - 8}" text-anchor="end" font-size="10.8" fill="${txtC}">Rp300k</text>
     `;
 
     const L0 = 50 + 2.5 * state.oldYes, H0 = 70 - 2.5 * state.oldNo;
@@ -1188,19 +1144,19 @@
   }
 
   function updateJointBanner(dErr) {
-    const schoolSpend = 14000000 + 40 * state.fee + 8 * state.visit;
-    const familySpend = 40 * state.fare;
+    const {schoolSpend,familySpend}=budget(state);
+    const outcome=decide(dErr,state.hurdle,schoolSpend,familySpend);
     const isEn = lang === "en";
     const el = $("#jointFinalBanner");
     if (!el) return;
-    if (dErr <= state.hurdle) {
-      el.textContent = isEn ? "DEFER EXPANSION — Verify untracked alumni first" : "TUNDA PERLUASAN — Verifikasi alumni belum terlacak";
+    if (outcome==="trace") {
+      el.textContent = isEn ? "DEFER EXPANSION — Review evidence and threshold" : "TUNDA PERLUASAN — Tinjau kembali bukti dan ambang";
       el.style.color = "var(--tolak)";
-    } else if (schoolSpend > 28000000) {
+    } else if (outcome==="funds") {
       el.textContent = isEn ? "HOLD — Revise test fee to fit Rp28M ceiling" : "TAHAN — Sesuaikan tarif uji agar masuk pagu Rp28 juta";
       el.style.color = "var(--periksa)";
-    } else if (familySpend >= 4000000) {
-      el.textContent = isEn ? "HOLD — Savings shifted onto remote student families" : "TAHAN — Penghematan berpindah membebani keluarga siswa";
+    } else if (outcome==="access") {
+      el.textContent = isEn ? "CHECK ACCESS — Review travel with affected families" : "PERIKSA AKSES — Tinjau ongkos bersama keluarga terdampak";
       el.style.color = "var(--periksa)";
     } else {
       el.textContent = isEn ? "PROCEED CONDITIONALLY — Publish written review date" : "LANJUT BERSYARAT — Umumkan jadwal evaluasi tertulis ke siswa";
@@ -1724,6 +1680,7 @@
     renderBenchmarks();
     renderRoadmap();
     buildMatrix81();
+    $("#pubFigCap").textContent=tStr("fig_cap"+(1+Math.max(0,$$("#figTabs button").findIndex(b=>b.classList.contains("aktif")))));
     selectPart(state.activePart);
     updateDemoWorkbench();
     updateTradeSimulator();
@@ -1759,10 +1716,10 @@
     if (st.flow !== undefined) { state.flowGate = st.flow; renderMonochromeFlowchart(); }
     if (st.tab) setDemoTab(st.tab);
     if (st.preset) applyDemoPreset(st.preset);
-    if (st.resale !== undefined) { state.resale = st.resale; updateTradeSimulator(); }
+    if (st.resale !== undefined) { $("#extraSale").checked=false; state.resale = st.resale; updateTradeSimulator(); }
     if (st.cidx !== undefined) {
       const cp = COST_PRESETS[st.cidx];
-      state.fee = cp[0]; state.fare = cp[1]; state.visit = cp[2];
+      state.fee = cp[0]; state.fare = cp[1]; state.visit = cp[2]; state.payers=cp[3]||40;
       updateCostCalculator();
     }
     const target = $(st.sec);
@@ -1782,7 +1739,8 @@
     $$("#demoPresets button").forEach((b) => b.classList.toggle("aktif", b.dataset.preset === name));
     if (name === "base") { state.oldNo = 0; state.newYes = 0; state.oldYes = 0; state.newNo = 0; state.hurdle = 0; }
     else if (name === "v5") { state.oldNo = 5; state.newYes = 0; state.oldYes = 0; state.newNo = 0; state.hurdle = 0; }
-    else if (name === "v6") { state.oldNo = 6; state.newYes = 0; state.oldYes = 0; state.newNo = 0; state.hurdle = 0; }
+    else if (name === "v6") { state.oldNo = 3; state.newYes = 3; state.oldYes = 0; state.newNo = 0; state.hurdle = 0; }
+    else if (name === "same") { state.oldNo=0; state.newYes=0; state.oldYes=3; state.newNo=3; state.hurdle=0; }
     else if (name === "v8") { state.oldNo = 5; state.newYes = 3; state.oldYes = 0; state.newNo = 0; state.hurdle = 5; }
     else if (name === "rev") { state.oldNo = 0; state.newYes = 0; state.oldYes = 8; state.newNo = 8; state.hurdle = 0; }
     updateDemoWorkbench();
@@ -1855,9 +1813,10 @@
     }
 
     // Trade controls
+    $("#extraSale").onchange=updateTradeSimulator;
     $("#slResale").oninput = (e) => { state.resale = Number(e.target.value); updateTradeSimulator(); };
     $("#btnTradeZero").onclick = () => { state.resale = 0; updateTradeSimulator(); };
-    $("#btnTradeEven").onclick = () => { state.resale = 9000; updateTradeSimulator(); };
+    $("#btnTradeEven").onclick = () => { state.resale = $("#extraSale").checked?12000:9000; updateTradeSimulator(); };
     $("#btnTradeHigh").onclick = () => { state.resale = 15000; updateTradeSimulator(); };
 
     // Publication figure tabs
@@ -1874,12 +1833,13 @@
     $$("#costScenarioBtns button").forEach((b) => {
       b.onclick = () => {
         const cp = COST_PRESETS[Number(b.dataset.cidx)];
-        state.fee = cp[0]; state.fare = cp[1]; state.visit = cp[2];
+        state.fee = cp[0]; state.fare = cp[1]; state.visit = cp[2]; state.payers=cp[3]||40;
         updateCostCalculator();
       };
     });
     $("#slFee").oninput = (e) => { state.fee = Number(e.target.value); updateCostCalculator(); };
     $("#slFare").oninput = (e) => { state.fare = Number(e.target.value); updateCostCalculator(); };
+    $("#slPayers").oninput=e=>{state.payers=Number(e.target.value);updateCostCalculator()};
     $("#slVisit").oninput = (e) => { state.visit = Number(e.target.value); updateCostCalculator(); };
 
     // Download RKAS Decision Worksheet
@@ -1893,6 +1853,10 @@
         `${isEn ? "Pilot Cohort Bounds" : "Rentang Angkatan Uji Coba"}: ${$("#valRange1").textContent}`,
         `${isEn ? "Full-Cohort Difference" : "Selisih Seluruh Lulusan"}: ${$("#verdictBounds").textContent}`,
         `${isEn ? "1-Error Margin" : "Uji Satu Salah Catat"}: ${$("#needleLabel").textContent}`,
+        $("#kStatus").textContent,
+        `Δ > ${state.hurdle} pp | ${state.payers} × ${fmtRp(state.fare)} | 40 × ${fmtRp(state.fee)} | 8 × ${fmtRp(state.visit)}`,
+        $("#costSource").textContent,
+        (isEn?"Combined ":"Gabungan ")+$("#bigCombinedCost").textContent,
         `${isEn ? "School Spend" : "Belanja Sekolah"}: ${$("#valSchoolSpend").textContent}`,
         `${isEn ? "Extra Household Travel" : "Tambahan Beban Keluarga"}: ${$("#valFamilySpend").textContent}`,
         `${isEn ? "Integrated Verdict" : "Putusan Rapat"}: ${$("#jointFinalBanner").textContent}`,
