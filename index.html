@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITIAN KERJA — Vocational School Budget &amp; Partial-Identification Simulator</title>
+  <meta name="description" content="Interactive 3D &amp; scenario-based vocational school budget simulator using Horowitz-Manski partial identification and family cost-transfer auditing for Rote Ndao.">
+  <link rel="icon" type="image/png" href="assets/logo-128.png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="kemajuan" id="kemajuan"></div>
+
+  <header class="atas">
+    <a href="#alat" class="merek" id="brandLink">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" rx="9" fill="#fcc16f"/>
+        <path d="M8 24 L18 9 L28 24 Z" fill="#131b33"/>
+        <path d="M12 24 L18 15 L24 24 Z" fill="#12b89a"/>
+      </svg>
+      <span>TITIAN KERJA</span>
+    </a>
+
+    <nav class="nav-pil" id="mainNav" aria-label="Primary">
+      <a href="#alat" class="aktif" data-i18n="nav_alat">Instrumen 3D</a>
+      <a href="#rincian" data-i18n="nav_rincian">Komponen</a>
+      <a href="#alur" data-i18n="nav_alur">Alur Kerja</a>
+      <a href="#demo" data-i18n="nav_demo">Uji Skenario</a>
+      <a href="#pasar" data-i18n="nav_pasar">Bukti &amp; Pasar</a>
+      <a href="#biaya" data-i18n="nav_biaya">Biaya RKAS</a>
+    </nav>
+
+    <div class="aksi-atas">
+      <button type="button" class="pil-tombol emas" id="btnStartTour" data-i18n="btn_tour">Tur Panduan</button>
+      <button type="button" class="pil-tombol" id="btnTheme" aria-label="Toggle theme">Terang</button>
+      <button type="button" class="pil-tombol" id="btnLang" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       1. HERO & 12-PART EXPLODABLE 3D DECISION INSTRUMENT (#alat)
+       ====================================================================== -->
+  <section id="alat" class="panggung-bungkus">
+    <div class="panggung-3d" id="stage3d">
+      <div class="kanvas-lapis" id="lapis-solid">
+        <canvas id="canvasSolid" aria-label="3D Vocational Budget Decision Assembly"></canvas>
+      </div>
+      <div class="kanvas-lapis" id="lapis-xray">
+        <canvas id="canvasXray" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="cincin-xray" id="xrayRing">
+        <span class="label-xray" id="xrayBadge">Prisma Nonrespons Alumni</span>
+      </div>
+
+      <svg class="svg-garis-3d" id="leaderSvg" aria-hidden="true"></svg>
+      <div class="wadah-label3d" id="calloutLayer"></div>
+
+      <div class="judul-alat" id="heroCopy">
+        <div class="pita-bab" data-i18n="hero_kicker">Rote Ndao — Tata Kelola Vokasi 3T</div>
+        <h1 data-i18n="hero_title">Empat lulusan lagi bekerja, perluas anggaran?</h1>
+        <p data-i18n="hero_desc">Delapan alumni per angkatan belum menjawab survei, dan penghematan uji bersama Rp4 juta bisa habis menjadi ongkos perjalanan keluarga. Uji ketahanan putusan RKAS sebelum membelanjakan dana publik.</p>
+        <div class="baris-cta">
+          <button type="button" class="cta-utama" id="btnExplodeHero" data-i18n="hero_cta1">Urai 12 Komponen 3D</button>
+          <a href="#demo" class="tautan-garis" data-i18n="hero_cta2">Langsung ke Meja Uji</a>
+        </div>
+      </div>
+
+      <aside class="kartu-spesifikasi" id="specCard" hidden>
+        <div class="kepala-spes">
+          <span class="kode-lapis" id="specCode">L11 — IDENTIFIKASI PARSIAL</span>
+          <button type="button" class="tombol-dok" id="btnCloseSpec" aria-label="Close">✕</button>
+        </div>
+        <h4 id="specTitle">Prisma Nonrespons Horowitz-Manski</h4>
+        <p id="specBody">Memetakan 8 status alumni belum terlacak per angkatan (N = 40) sehingga selisih tampak +12,5 poin diuji pada rentang penuh -10 hingga +30 poin persentase.</p>
+        <div class="meta-spes">
+          <div><span data-i18n="spec_m1_k">Parameter Uji</span><b id="specParam">U = 8 dari 40</b></div>
+          <div><span data-i18n="spec_m2_k">Bukti Pembalik</span><b id="specReverse">Δmin − 2,5 ≤ Ambang</b></div>
+          <div><span data-i18n="spec_m3_k">Penanggung Jawab</span><b id="specOwner">BKK &amp; Tim RKAS</b></div>
+          <div><span data-i18n="spec_m4_k">Risiko Dicegah</span><b id="specRisk">Perluasan Prematur</b></div>
+        </div>
+      </aside>
+
+      <div class="kendali-bawah" role="group" aria-label="3D Controls">
+        <label class="kendali-urai">
+          <span data-i18n="dock_explode">Urai</span>
+          <input type="range" class="penggaris" id="sliderExplode" min="0" max="100" value="0" step="1">
+          <output id="outExplode">0%</output>
+        </label>
+        <button type="button" class="tombol-dok" id="btnAutoRotate" data-i18n="dock_rotate">Putar</button>
+        <button type="button" class="tombol-dok aktif" id="btnToggleXray" data-i18n="dock_xray">Lensa X-Ray</button>
+        <button type="button" class="tombol-dok" id="btnZoomIn" aria-label="Zoom in">+</button>
+        <button type="button" class="tombol-dok" id="btnZoomOut" aria-label="Zoom out">−</button>
+        <button type="button" class="tombol-dok" id="btnReset3d" data-i18n="dock_reset">Ulangi</button>
+      </div>
+    </div>
+
+    <div class="jujur-alat" data-i18n="honesty_strip">
+      Instrumen 3D konseptual berbasis aturan keputusan RKAS, Permendikdasmen Nomor 8 Tahun 2026, dan statistik BPS — menggunakan dua angkatan sintetis masing-masing 40 lulusan.
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2. 12-COMPONENT ARCHITECTURAL BREAKDOWN (#rincian)
+       ====================================================================== -->
+  <section id="rincian" class="bab kertas">
+    <div class="lebar">
+      <div class="kepala-bab">
+        <div class="kiri-judul">
+          <div class="pita-bab" data-i18n="rincian_kicker">01 — Anatomi Sistem Keputusan</div>
+          <h2 data-i18n="rincian_title">Dua belas lapisan yang menentukan layak tidaknya belanja SMK</h2>
+        </div>
+        <div class="kanan-pengantar">
+          <p data-i18n="rincian_desc">Setiap komponen pada model 3D mewakili satu simpul verifikasi nyata dari ruang praktik hingga dermaga pembeli. Klik kartu mana pun untuk menyorot komponen tersebut pada panggung 3D.</p>
+        </div>
+      </div>
+      <div id="breakdownMount" style="grid-column: 1 / -1;"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. SPLIT-CURTAIN COMPARISON & PURE B/W FLOWCHART (#alur)
+       ====================================================================== -->
+  <section id="alur" class="bab lunak">
+    <div class="lebar">
+      <div class="belah-dua">
+        <div class="narasi-kiri">
+          <div class="pita-bab" data-i18n="alur_kicker">02 — Mengapa Pembacaan Naif Menyesatkan</div>
+          <h2 data-i18n="alur_title">Angka responden tampak naik, tetapi arah angkatan bisa berbalik</h2>
+          <p data-i18n="alur_desc">Di antara 32 responden yang mudah dihubungi, proporsi bekerja naik dari 62,5% menjadi 75,0%. Namun ketika 8 lulusan yang merantau atau kehilangan sinyal telepon diperhitungkan, 10 dari 81 kemungkinan justru menghasilkan penurunan.</p>
+          <p data-i18n="alur_desc2">Geser tirai pembanding untuk melihat perbedaan antara keputusan berbasis responden semata dan aturan identifikasi parsial Horowitz-Manski.</p>
+        </div>
+
+        <div class="visual-kanan">
+          <div class="tirai" id="curtainBox">
+            <div class="lapis-tirai naif">
+              <div>
+                <div class="pita-bab" data-i18n="curtain_left_tag">Pembacaan Naif (Hanya 32 Responden)</div>
+                <h3 data-i18n="curtain_left_h">Klaim Kenaikan +12,5 Poin</h3>
+              </div>
+              <div class="angka" style="font-size: clamp(2.3rem, 4.2vw, 3.8rem); color: #ff8fa3;">62,5% → 75,0%</div>
+              <p data-i18n="curtain_left_p">Mengabaikan 8 nonresponden per angkatan dan langsung menyetujui perluasan Rp32 juta tanpa memeriksa beban ongkos keluarga.</p>
+            </div>
+
+            <div class="lapis-tirai parsial">
+              <div>
+                <div class="pita-bab" data-i18n="curtain_right_tag">TITIAN KERJA (Seluruh 40 Lulusan)</div>
+                <h3 data-i18n="curtain_right_h">Rentang Jujur −10 s.d. +30 Poin</h3>
+              </div>
+              <div class="angka" style="font-size: clamp(2.3rem, 4.2vw, 3.8rem); color: #fcc16f;">Δmin = −10,0 pp</div>
+              <p data-i18n="curtain_right_p">Menunda perluasan hingga minimal 6 verifikasi searah melampaui uji 1 salah catat (−2,5 poin) dan memastikan ongkos siswa aman.</p>
+            </div>
+
+            <div class="garis-pembelah"></div>
+            <div class="pegangan-tirai" aria-hidden="true">⇄</div>
+            <input type="range" id="sliderCurtain" min="8" max="92" value="50" aria-label="Compare naive vs partial identification">
+          </div>
+        </div>
+      </div>
+
+      <!-- Pure Black-and-White Interactive System Flowchart -->
+      <div class="bingkai-alur-bw">
+        <div id="bwFlowSvgMount"></div>
+        <div class="detail-gerbang">
+          <div style="font-size:0.8rem;font-weight:800;margin-bottom:8px;" data-i18n="flow_side_kicker">ALUR KEPUTUSAN HITAM-PUTIH</div>
+          <div class="daftar-gerbang" id="flowGateButtons"></div>
+          <h3 id="flowGateTitle">1. Pra-Komitmen Bukti Pembalik</h3>
+          <p id="flowGateBody">Sebelum melihat hasil survei alumni, tim RKAS mencatat dugaan hambatan, menetapkan ambang kenaikan minimum, dan menyatakan bukti spesifik yang akan membatalkan usulan belanja.</p>
+          <div style="border-top:1.5px solid #000;padding-top:10px;font-size:0.88rem;">
+            <b data-i18n="flow_rule_lbl">Aturan Tegas:</b> <span id="flowGateRule">Tanpa bukti pembalik tertulis, usulan tidak dapat masuk pemungutan anggaran.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. INTERACTIVE PARTIAL-ID & BODE-BOUNDS WORKBENCH (#demo)
+       ====================================================================== -->
+  <section id="demo" class="bab kertas">
+    <div class="lebar">
+      <div class="kepala-bab">
+        <div class="kiri-judul">
+          <div class="pita-bab" data-i18n="demo_kicker">03 — Meja Uji Sensitivitas &amp; Nonrespons</div>
+          <h2 data-i18n="demo_title">Uji apakah kesimpulan bertahan terhadap nonrespons dan salah catat</h2>
+        </div>
+        <div class="kanan-pengantar">
+          <p data-i18n="demo_desc">Setiap angkatan memiliki 40 lulusan: angkatan awal mencatat 20 bekerja dan 8 belum terdata; angkatan uji coba mencatat 24 bekerja dan 8 belum terdata. Geser hasil verifikasi lanjutan atau buka matriks 81 kombinasi penuh.</p>
+        </div>
+      </div>
+
+      <div class="meja-kerja">
+        <div class="panel-kiri-demo">
+          <div class="baris-preset">
+            <div class="grup-pil" id="demoPresets">
+              <button type="button" class="pil-skenario aktif" data-preset="base" data-i18n="pre_base">Data Awal (80%)</button>
+              <button type="button" class="pil-skenario" data-preset="v5" data-i18n="pre_v5">5 Verifikasi</button>
+              <button type="button" class="pil-skenario" data-preset="v6" data-i18n="pre_v6">6 Verifikasi (Tahan Galat)</button>
+              <button type="button" class="pil-skenario" data-preset="v8" data-i18n="pre_v8">8 Verifikasi (&gt;5 pp)</button>
+              <button type="button" class="pil-skenario" data-preset="rev" data-i18n="pre_rev">Kasus Berbalik (−10 pp)</button>
+            </div>
+            <div class="grup-pil">
+              <button type="button" class="pil-skenario aktif" id="tabCurveBtn" data-i18n="tab_curve">Kurva Respons</button>
+              <button type="button" class="pil-skenario" id="tabMatrixBtn" data-i18n="tab_matrix">Matriks 81 Kasus</button>
+            </div>
+          </div>
+
+          <div class="wadah-svg-bode" id="bodeChartWrap">
+            <svg id="svgBode" viewBox="0 0 820 390" role="img" aria-label="Partial identification response envelope"></svg>
+          </div>
+
+          <div class="matriks-81-bungkus" id="matrix81Wrap" hidden>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong id="matrixSummaryText">66 kombinasi naik, 5 seri, 10 turun (bukan peluang statistik)</strong>
+              <span id="matrixPickText" style="font-size:0.86rem;color:var(--aksen);font-weight:800;"></span>
+            </div>
+            <div class="grid-matriks" id="matrixGrid"></div>
+          </div>
+
+          <div class="kontrol-empat-slider">
+            <label class="label-slider">
+              <span class="baris-atas-label"><span data-i18n="sl_old_no">Angkatan awal: terverifikasi tidak bekerja</span><output id="outOldNo">0</output></span>
+              <input type="range" class="penggaris" id="slOldNo" min="0" max="8" step="1" value="0">
+            </label>
+            <label class="label-slider">
+              <span class="baris-atas-label"><span data-i18n="sl_new_yes">Uji coba: terverifikasi bekerja</span><output id="outNewYes">0</output></span>
+              <input type="range" class="penggaris" id="slNewYes" min="0" max="8" step="1" value="0">
+            </label>
+            <label class="label-slider">
+              <span class="baris-atas-label"><span data-i18n="sl_old_yes">Angkatan awal: terverifikasi bekerja</span><output id="outOldYes">0</output></span>
+              <input type="range" class="penggaris" id="slOldYes" min="0" max="8" step="1" value="0">
+            </label>
+            <label class="label-slider">
+              <span class="baris-atas-label"><span data-i18n="sl_new_no">Uji coba: terverifikasi tidak bekerja</span><output id="outNewNo">0</output></span>
+              <input type="range" class="penggaris" id="slNewNo" min="0" max="8" step="1" value="0">
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-kanan-demo">
+          <div class="kartu-putusan tunda" id="verdictCard">
+            <div class="kepala-putusan">
+              <div class="ikon-putusan" id="verdictIcon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;font-weight:800;opacity:0.88;" data-i18n="verdict_sub">PUTUSAN RAPAT RKAS</div>
+                <h3 id="verdictHeadline">Tunda Perluasan</h3>
+              </div>
+            </div>
+            <div class="angka-rentang" id="verdictBounds">−10 s.d. +30 pp</div>
+            <p id="verdictDetail" style="font-size:0.92rem;opacity:0.95;">Arah perubahan masih melintasi nol. Setelah uji satu salah catat yang merugikan, batas bawah turun menjadi −12,5 poin persentase.</p>
+            <div class="batang-ukur">
+              <div class="jarum-ukur" id="verdictNeedle"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.76rem;opacity:0.9;">
+              <span>−20 pp</span>
+              <span id="needleLabel">Δmin−2,5 = −12,5 pp</span>
+              <span>+25 pp</span>
+            </div>
+          </div>
+
+          <div class="kotak-samping">
+            <label class="label-slider">
+              <span class="baris-atas-label"><span data-i18n="sl_hurdle">Ambang kenaikan pra-komitmen (poin)</span><output id="outHurdle">0</output></span>
+              <input type="range" class="penggaris" id="slHurdle" min="0" max="10" step="0.5" value="0">
+            </label>
+            <p style="font-size:0.82rem;color:var(--redup);margin-top:6px;" data-i18n="hurdle_hint">Tetapkan sebelum membuka data. Lolos penuh mensyaratkan Δmin − 2,5 poin lebih besar dari ambang ini.</p>
+
+            <div class="baris-nilai" style="margin-top:12px;">
+              <span data-i18n="row_cohort0">Rentang Angkatan Awal</span>
+              <b id="valRange0">50% – 70%</b>
+            </div>
+            <div class="baris-nilai">
+              <span data-i18n="row_cohort1">Rentang Angkatan Uji Coba</span>
+              <b id="valRange1">60% – 80%</b>
+            </div>
+            <div class="baris-nilai">
+              <span data-i18n="row_missing">Sisa Belum Terlacak (Awal / Uji)</span>
+              <b id="valMissing">8 / 8</b>
+            </div>
+          </div>
+        </div>
+
+        <dl class="kartu-spes-model">
+          <div>
+            <dt data-i18n="ms_1_t">Masukan Terverifikasi</dt>
+            <dd data-i18n="ms_1_d">N = 40 lulusan per angkatan, jumlah bekerja berbayar B, belum terlacak U, serta struktur tarif RKAS dan ongkos perjalanan siswa.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ms_2_t">Keluaran Keputusan</dt>
+            <dd data-i18n="ms_2_d">Selubung keterserapan [L, H], selisih [Δmin, Δmaks], margin tahan 1 salah catat (Δmin − 2,5 pp), dan putusan RKAS bersyarat.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ms_3_t">Metode Identifikasi</dt>
+            <dd data-i18n="ms_3_d">Batas nonrespons tanpa asumsi distribusi (Horowitz &amp; Manski, 1998) dipadukan dengan enumerasi deterministik 81 kombinasi.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ms_4_t">Konteks Regulasi</dt>
+            <dd data-i18n="ms_4_d">UU APBN 2026, Perpres 68/2022 Pasal 17, dan Permendikdasmen 8/2026 Pasal 25–26 serta Pasal 42 (cadangan wajib buku 10%).</dd>
+          </div>
+          <div>
+            <dt data-i18n="ms_5_t">Uji Ketahanan Galat</dt>
+            <dd data-i18n="ms_5_d">Menguji apakah satu kesalahan klasifikasi status kerja (100/40 = 2,5 poin) membalikkan keputusan rapat anggaran sekolah.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ms_6_t">Batas Inferensi Kausal</dt>
+            <dd data-i18n="ms_6_d">Melacak seluruh alumni menghilangkan bias nonrespons, tetapi evaluasi dampak murni tetap memerlukan pembanding sekolah bertahap.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. BENCHMARK COMPARISON, SEAWEED TRADE SIMULATOR & EVIDENCE (#pasar)
+       ====================================================================== -->
+  <section id="pasar" class="bab lunak">
+    <div class="lebar">
+      <div class="kepala-bab">
+        <div class="kiri-judul">
+          <div class="pita-bab" data-i18n="pasar_kicker">04 — Posisi Inovasi &amp; Uji Kompetensi Niaga</div>
+          <h2 data-i18n="pasar_title">Perbandingan instrumen perencanaan dan simulasi keputusan pasar</h2>
+        </div>
+        <div class="kanan-pengantar">
+          <p data-i18n="pasar_desc">TITIAN KERJA melengkapi Rapor Pendidikan, ARKAS, dan Tracer Vokasi dengan menambahkan batas nonrespons, uji salah catat, dan audit perpindahan biaya ke keluarga.</p>
+        </div>
+      </div>
+
+      <div class="tabel-adu" id="benchmarkMount"></div>
+
+      <div class="grid-dua-kartu">
+        <!-- Interactive Seaweed Trade Exercise -->
+        <div class="kartu-panel">
+          <div class="pita-bab" data-i18n="trade_kicker">Latihan Kurikulum Lintas Komoditas</div>
+          <h3 data-i18n="trade_title">Harga per kilo lebih tinggi, mengapa penerimaan bersih lebih kecil?</h3>
+          <p style="color:var(--redup);margin:10px 0 14px;font-size:0.94rem;" data-i18n="trade_desc">Pembeli A membeli seluruh 100 kg rumput laut kering seharga Rp18.000/kg (ongkos kirim Rp150.000). Pembeli B menawar Rp19.000/kg tetapi menyortir hanya 95 kg (ongkos Rp200.000). Uji nilai jual bersih 5 kg sisa sortiran.</p>
+
+          <svg id="svgTrade" viewBox="0 0 520 190" style="width:100%;height:auto;background:var(--kertas);border-radius:12px;border:1px solid var(--garis);margin-bottom:14px;"></svg>
+
+          <label class="label-slider">
+            <span class="baris-atas-label"><span data-i18n="sl_resale">Harga jual bersih sisa 5 kg per kg</span><output id="outResale">Rp0</output></span>
+            <input type="range" class="penggaris" id="slResale" min="0" max="18000" step="500" value="0">
+          </label>
+          <div class="grup-pil" style="margin:10px 0 12px;">
+            <button type="button" class="pil-skenario" id="btnTradeZero" data-i18n="btn_unsold">Sisa Belum Terjual (Rp0)</button>
+            <button type="button" class="pil-skenario" id="btnTradeEven" data-i18n="btn_breakeven">Titik Impas (Rp9.000/kg)</button>
+            <button type="button" class="pil-skenario" id="btnTradeHigh" data-i18n="btn_high">Olahan Lokal (Rp15.000/kg)</button>
+          </div>
+
+          <div class="baris-nilai"><span data-i18n="tr_a">Penerimaan Bersih Pembeli A</span><b>Rp1.650.000</b></div>
+          <div class="baris-nilai"><span data-i18n="tr_b">Penerimaan Bersih Pembeli B (termasuk sisa)</span><b id="valBuyerB">Rp1.605.000</b></div>
+          <div class="baris-nilai"><span data-i18n="tr_win">Keputusan Pemasok</span><b id="valTradeWinner" style="color:var(--aksen);">Pembeli A unggul Rp45.000</b></div>
+        </div>
+
+        <!-- Empirical Synthesis & Publication Figure Switcher -->
+        <div class="kartu-panel">
+          <div class="pita-bab" data-i18n="ev_kicker">Sintesis Empiris &amp; Grafik Naskah</div>
+          <h3 data-i18n="ev_title">Bukti riset yang membatasi asumsi rapat anggaran</h3>
+          <div class="grup-pil" style="margin:12px 0;" id="figTabs">
+            <button type="button" class="pil-skenario aktif" data-fig="fig_robust.png" data-i18n="fig_tab1">Respons &amp; Biaya</button>
+            <button type="button" class="pil-skenario" data-fig="fig_tpt_smk_sma.png" data-i18n="fig_tab2">TPT SMK vs SMA</button>
+            <button type="button" class="pil-skenario" data-fig="fig_tpt_nas_ntt.png" data-i18n="fig_tab3">Nasional vs NTT</button>
+          </div>
+          <div style="background:#fff;border-radius:12px;padding:10px;border:1.5px solid var(--garis);">
+            <img id="pubFigImg" src="assets/fig_robust.png" alt="Publication analysis chart" style="width:100%;height:auto;display:block;border-radius:6px;">
+          </div>
+          <p id="pubFigCap" style="font-size:0.84rem;color:var(--redup);margin-top:10px;" data-i18n="fig_cap1">Selubung identifikasi parsial menurut tingkat respons dan kurva perpindahan beban biaya keluarga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. RKAS & FAMILY COST-TRANSFER BREAK-EVEN CALCULATOR (#biaya)
+       ====================================================================== -->
+  <section id="biaya" class="bab kontras">
+    <div class="lebar">
+      <div class="neraca-biaya">
+        <div class="biaya-kiri">
+          <div class="pita-bab" data-i18n="biaya_kicker">05 — Kalkulator Impas RKAS &amp; Beban Keluarga</div>
+          <h2 data-i18n="biaya_title">Hemat bagi sekolah, atau pindah menjadi ongkos keluarga?</h2>
+          <p style="color:#cad8f6;" data-i18n="biaya_desc">Pagu tambahan sekolah adalah Rp28 juta untuk 40 siswa, sementara rancangan awal membutuhkan Rp32 juta. Menurunkan tarif uji kompetensi menjadi Rp250.000 melalui uji bersama memang menghemat Rp4 juta di RKAS, tetapi seluruh penghematan itu habis bila tiap keluarga menanggung ongkos perjalanan Rp100.000.</p>
+
+          <div class="angka-emas-besar" id="bigCombinedCost">Rp32.000.000</div>
+          <div id="costVerdictLine" style="font-weight:700;color:#fcc16f;font-size:1.02rem;">Total gabungan sekolah dan keluarga — pagu sekolah terlampaui Rp4.000.000</div>
+
+          <div class="grup-pil" id="costScenarioBtns">
+            <button type="button" class="pil-skenario aktif" data-cidx="0" data-i18n="cs_0">Rancangan Awal</button>
+            <button type="button" class="pil-skenario" data-cidx="1" data-i18n="cs_1">Uji Bersama</button>
+            <button type="button" class="pil-skenario" data-cidx="2" data-i18n="cs_2">Beban Pindah</button>
+            <button type="button" class="pil-skenario" data-cidx="3" data-i18n="cs_3">Kunjungan Naik</button>
+            <button type="button" class="pil-skenario" data-cidx="4" data-i18n="cs_4">Tekanan Gabungan</button>
+          </div>
+
+          <label class="label-slider">
+            <span class="baris-atas-label"><span data-i18n="sl_fee">Tarif uji kompetensi per siswa (40 siswa)</span><output id="outFee">Rp350.000</output></span>
+            <input type="range" class="penggaris" id="slFee" min="150000" max="500000" step="5000" value="350000">
+          </label>
+          <label class="label-slider">
+            <span class="baris-atas-label"><span data-i18n="sl_fare">Tambahan ongkos perjalanan keluarga per siswa</span><output id="outFare">Rp0</output></span>
+            <input type="range" class="penggaris" id="slFare" min="0" max="250000" step="5000" value="0">
+          </label>
+          <label class="label-slider">
+            <span class="baris-atas-label"><span data-i18n="sl_visit">Biaya pemantauan PKL per kunjungan guru (8 kunjungan)</span><output id="outVisit">Rp500.000</output></span>
+            <input type="range" class="penggaris" id="slVisit" min="250000" max="1000000" step="25000" value="500000">
+          </label>
+        </div>
+
+        <div class="biaya-kanan">
+          <h3 data-i18n="cost_card_h" style="margin-bottom:10px;">Neraca Sekolah &amp; Rumah Tangga</h3>
+          <svg id="svgCostCurve" viewBox="0 0 460 185" style="width:100%;height:auto;background:var(--kertas);border-radius:12px;border:1px solid var(--garis);margin-bottom:12px;"></svg>
+
+          <div class="baris-nilai"><span data-i18n="c_fixed">Biaya tetap (magang guru, bahan, pelacakan)</span><b>Rp14.000.000</b></div>
+          <div class="baris-nilai"><span data-i18n="c_school">Total Belanja Sekolah (Pagu Rp28.000.000)</span><b id="valSchoolSpend">Rp32.000.000</b></div>
+          <div class="baris-nilai"><span data-i18n="c_family">Tambahan Beban Perjalanan Keluarga</span><b id="valFamilySpend">Rp0</b></div>
+          <div class="baris-nilai"><span data-i18n="c_maxfee">Batas Maksimum Tarif Uji agar Cukup Pagu</span><b id="valMaxFee">Rp250.000</b></div>
+          <div class="baris-nilai"><span data-i18n="c_net">Selisih Gabungan terhadap Rancangan Awal</span><b id="valNetSaving" style="color:var(--aksen);">Impas (Rp0)</b></div>
+
+          <div style="margin-top:18px;padding-top:14px;border-top:2px solid var(--garis);">
+            <div style="font-size:0.8rem;font-weight:800;color:var(--redup);" data-i18n="joint_decision_lbl">REKOMENDASI GABUNGAN (ALUMNI + BIAYA)</div>
+            <div id="jointFinalBanner" style="font-weight:800;font-size:1.08rem;margin:6px 0 12px;">Tunda perluasan &amp; revisi pagu</div>
+            <button type="button" class="cta-utama" id="btnDownloadSheet" style="width:100%;justify-content:center;" data-i18n="btn_download">Unduh Lembar Keputusan RKAS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. 4-STAGE IMPLEMENTATION ROADMAP & FOOTER (#langkah)
+       ====================================================================== -->
+  <section id="langkah" class="bab kertas">
+    <div class="lebar">
+      <div class="kepala-bab">
+        <div class="kiri-judul">
+          <div class="pita-bab" data-i18n="road_kicker">06 — Peta Jalan Implementasi &amp; Tata Kelola</div>
+          <h2 data-i18n="road_title"> Siklus dua belas bulan dari verifikasi mitra hingga jawaban tertulis ke siswa</h2>
+        </div>
+        <div class="kanan-pengantar">
+          <p data-i18n="road_desc">Dinas Pendidikan Provinsi NTT mengoordinasikan uji lintas sekolah, sementara BKK, guru kejuruan, komite, dan perwakilan siswa memverifikasi bukti di tingkat satuan pendidikan.</p>
+        </div>
+      </div>
+
+      <ol class="daftar-langkah" id="roadmapList"></ol>
+    </div>
+  </section>
+
+  <footer class="kaki">
+    <div class="kaki-grid">
+      <div>
+        <div class="tanda-kaki">TITIAN KERJA</div>
+        <p style="color:#cad8f6;margin-bottom:14px;" data-i18n="footer_sub">Simulator Anggaran SMK Berbasis Uji Skenario untuk Menentukan Prioritas Belanja saat Data Pekerjaan Lulusan Belum Lengkap — Subtema 4 GOLDEN QUILL 2027.</p>
+        <p style="font-size:0.92rem;color:#9fb1d9;" id="footerTeam">
+          Putra Pangeran Jeremia (Ilmu Administrasi Pendidikan) | Bimo Satrio (Teknik Komputer) | Ivan Fadhila (Manajemen)<br>
+          Universitas Brawijaya — Malang, Jawa Timur
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+        <div style="font-size:0.86rem;color:#bfd0f2;" data-i18n="footer_method">Landasan Metodologi: Horowitz &amp; Manski (1998, Journal of Econometrics) | Alfonsi et al. (2020, Econometrica) | Franklin (2018, The Economic Journal)</div>
+        <a href="#alat" class="pil-tombol emas" data-i18n="btn_top">Kembali ke Atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       8. GUIDED INTERACTIVE TOUR DOCK (.dok-tur)
+       ====================================================================== -->
+  <aside class="dok-tur" id="tourDock" hidden aria-live="polite">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <strong style="color:var(--aksen);" id="tourCounter">1 / 8</strong>
+        <strong id="tourTitle">Instrumen Keputusan 3D Rote Ndao</strong>
+      </div>
+      <div style="font-size:0.88rem;color:#cad8f6;margin-top:3px;" id="tourText">Model ini merangkum 12 lapisan verifikasi dari fondasi pagu RKAS hingga dermaga pembeli rumput laut.</div>
+      <div class="segmen-tur" id="tourSegments"></div>
+    </div>
+    <div style="display:flex;gap:7px;flex-shrink:0;">
+      <button type="button" class="tombol-dok" id="tourPrev" data-i18n="tour_prev">Kembali</button>
+      <button type="button" class="tombol-dok aktif" id="tourNext" data-i18n="tour_next">Lanjut</button>
+      <button type="button" class="tombol-dok" id="tourExit" data-i18n="tour_exit">Keluar</button>
+    </div>
+  </aside>
+
+  <script src="assets/three-lite.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
